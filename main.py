@@ -14,11 +14,15 @@ so the sum uses Python's exact integers -- never floating point or
 fixed-width arithmetic, which would round or wrap on the large tests.
 """
 
-from os import listdir, makedirs
+from os import environ, listdir, makedirs
 from os.path import join
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+# On the grader these are /input and /output (a container also sets
+# the variables to those paths). grade-local's process driver mounts
+# nothing there and hands the directories over in these variables
+# instead, so read each one and fall back to the mounted path.
+INPUT_DIR = environ.get("MAKEFUN_INPUT_DIR") or "/input"
+OUTPUT_DIR = environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 
 # Byte values of the even decimal digits. An integer is even exactly
 # when its last digit is one of these, whatever its sign or length,
