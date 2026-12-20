@@ -35,10 +35,15 @@ def solve(data):
     feed and stray extra spacing, neither of which the tests contain.
     Empty input has no even integers, so it sums to 0.
     """
+    # Bind the hot names locally: with up to 500,000 integers this
+    # loop is the whole run, and it should finish far inside the
+    # 5-second large-test limit even on a slow grader.
+    even_last_digits = EVEN_LAST_DIGITS
+    to_int = int
     total = 0
     for token in data.split():
-        if token[-1] in EVEN_LAST_DIGITS:
-            value = int(token)
+        if token[-1] in even_last_digits:
+            value = to_int(token)
             total += value * value
     return total
 
